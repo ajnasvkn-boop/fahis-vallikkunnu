@@ -1,749 +1,1387 @@
-
 <!DOCTYPE html>
 <html lang="ml">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5edff">
-<title>സിദ്റത്തുൽ മുൻതഹ | ഫാഹിസ് വള്ളിക്കുന്ന്</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@100;400;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root {
-    --purple: #6841a5;
-    --dark: #321b55;
-    --light: #f6efff;
-    --white: #ffffff;
-    --green: #159b59;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: linear-gradient(135deg, #f4eaff, #eee3ff, #f9f4ff);
-    color: #45404d;
-    font-family: 'Manjari', sans-serif;
-    overflow-x: hidden;
-}
-
-.page {
-    width: 100%;
-    max-width: 850px;
-    margin: auto;
-    padding: 28px 24px 90px;
-}
-
-/* HEADER */
-.site-header {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    margin-bottom: 22px;
-}
-
-.brand {
-    min-width: 0;
-}
-
-.brand h1 {
-    font-family: 'Poppins', sans-serif;
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--dark);
-    line-height: 1.3;
-    letter-spacing: -0.5px;
-}
-
-.brand p {
-    font-size: 16px;
-    color: #77717f;
-    margin-top: 3px;
-}
-
-.launch-badge {
-    flex-shrink: 0;
-    padding: 12px 18px;
-    border-radius: 30px;
-    background: #eadcff;
-    color: var(--purple);
-    font-family: 'Poppins', sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    white-space: nowrap;
-}
-
-/* PERSONAL NOTE */
-.note-card {
-    position: relative;
-    width: 100%;
-    background: rgba(255,255,255,0.96);
-    border: 1px solid rgba(112,73,166,0.10);
-    border-radius: 35px;
-    padding: 42px 36px 36px;
-    text-align: center;
-    box-shadow: 0 18px 55px rgba(90,55,130,0.08);
-    animation: fadeUp 1s ease both;
-}
-
-.section-label {
-    font-family: 'Poppins', sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 5px;
-    color: var(--purple);
-    margin-bottom: 22px;
-}
-
-.note-title {
-    color: var(--dark);
-    font-size: 34px;
-    font-weight: 700;
-    margin-bottom: 22px;
-}
-
-.note-text {
-    font-size: 22px;
-    line-height: 2;
-    color: #68616f;
-}
-
-.note-text p {
-    margin-bottom: 20px;
-}
-
-.signature {
-    margin-top: 25px;
-    font-size: 27px;
-    line-height: 1.7;
-    font-weight: 700;
-    color: var(--purple);
-}
-
-.tagline {
-    margin-top: 25px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 12px;
-    letter-spacing: 4px;
-    font-weight: 700;
-    color: #9b8bb0;
-}
-
-/* ANNOUNCEMENT */
-.announcement {
-    margin-top: 35px;
-    padding: 30px 25px;
-    text-align: center;
-    background: rgba(255,255,255,0.75);
-    border-radius: 28px;
-    border: 1px solid rgba(112,73,166,0.10);
-}
-
-.announcement h2 {
-    color: var(--dark);
-    font-size: 30px;
-    margin-bottom: 18px;
-}
-
-.announcement p {
-    font-size: 20px;
-    line-height: 1.9;
-    color: #655b70;
-    margin-bottom: 12px;
-}
-
-/* COUNTDOWN */
-.countdown-section {
-    text-align: center;
-    padding: 48px 15px 35px;
-}
-
-.countdown-heading {
-    font-size: 23px;
-    color: var(--dark);
-    margin-bottom: 20px;
-}
-
-.countdown-number {
-    width: 85px;
-    height: 85px;
-    margin: auto;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #8253c5, #512b87);
-    color: white;
-    font-family: 'Poppins', sans-serif;
-    font-size: 42px;
-    font-weight: 800;
-    box-shadow: 0 12px 35px rgba(92,48,145,0.25);
-}
-
-.countdown-caption {
-    margin-top: 15px;
-    font-size: 16px;
-    color: #81758e;
-}
-
-/* BOOK COVER */
-.book-section {
-    text-align: center;
-    padding: 10px 0 35px;
-}
-
-.book-heading {
-    color: var(--dark);
-    font-size: 30px;
-    margin-bottom: 10px;
-}
-
-.book-description {
-    font-size: 18px;
-    color: #766b81;
-    margin-bottom: 30px;
-}
-
-.book-display {
-    max-width: 390px;
-    width: 100%;
-    margin: auto;
-    opacity: 0;
-    transform: translateY(35px) scale(.94);
-    transition: opacity 1s ease, transform 1s ease;
-}
-
-.book-display.cover-visible {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-}
-
-.book-cover {
-    width: 100%;
-    display: block;
-    border-radius: 12px;
-    box-shadow: 0 25px 55px rgba(37,20,55,0.25);
-    animation: bookFloat 4s ease-in-out infinite;
-}
-
-.cover-placeholder {
-    display: none;
-    width: 100%;
-    aspect-ratio: 3/4;
-    background: linear-gradient(145deg,#d9c4f5,#f9f3ff);
-    border-radius: 12px;
-    align-items: center;
-    justify-content: center;
-    color: var(--dark);
-    font-size: 25px;
-    padding: 30px;
-}
-
-/* PRICE */
-.price-card {
-    max-width: 500px;
-    margin: 25px auto;
-    background: white;
-    padding: 30px 22px;
-    border-radius: 25px;
-    box-shadow: 0 12px 35px rgba(90,55,130,0.08);
-    text-align: center;
-}
-
-.price-label {
-    color: #81758e;
-    font-size: 17px;
-}
-
-.old-price {
-    font-family: 'Poppins', sans-serif;
-    font-size: 23px;
-    color: #9b929f;
-    text-decoration: line-through;
-    margin: 8px 0;
-}
-
-.offer-price {
-    font-family: 'Poppins', sans-serif;
-    font-size: 43px;
-    font-weight: 800;
-    color: var(--purple);
-}
-
-.offer-text {
-    font-size: 17px;
-    color: #777;
-    margin-top: 5px;
-}
-
-.shipping {
-    display: inline-block;
-    margin-top: 18px;
-    background: #e6f8ee;
-    color: #13844b;
-    padding: 10px 17px;
-    border-radius: 30px;
-    font-size: 15px;
-    font-weight: 700;
-}
-
-/* ORDER */
-.order-section {
-    text-align: center;
-    padding: 30px 10px;
-}
-
-.order-section h2 {
-    font-size: 29px;
-    color: var(--dark);
-    margin-bottom: 12px;
-}
-
-.order-section p {
-    font-size: 18px;
-    color: #71677c;
-    line-height: 1.8;
-    margin-bottom: 22px;
-}
-
-.order-buttons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.order-btn {
-    display: inline-block;
-    text-decoration: none;
-    padding: 15px 25px;
-    border-radius: 40px;
-    color: white;
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    transition: .3s;
-}
-
-.whatsapp-btn {
-    background: #159b59;
-}
-
-.instagram-btn {
-    background: linear-gradient(45deg,#f09433,#dc2743,#bc1888);
-}
-
-.order-btn:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px rgba(0,0,0,.15);
-}
-
-.footer {
-    text-align: center;
-    padding: 35px 10px 10px;
-    color: #897e96;
-    font-size: 15px;
-}
-
-.footer strong {
-    color: var(--purple);
-}
-
-/* FLOATING WHATSAPP */
-.floating-whatsapp {
-    position: fixed;
-    z-index: 20;
-    bottom: 25px;
-    right: 25px;
-    width: 68px;
-    height: 68px;
-    background: #159b59;
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-decoration: none;
-    font-family: 'Poppins', sans-serif;
-    font-size: 30px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.2);
-    transition: .3s;
-}
-
-.floating-whatsapp:hover {
-    transform: scale(1.08);
-}
-
-@keyframes fadeUp {
-    from { opacity: 0; transform: translateY(25px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes bookFloat {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
-}
-
-/* MOBILE HEADER FIX */
-@media (max-width: 600px) {
-    .page {
-        padding: 24px 14px 85px;
-    }
-
-    .site-header {
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 18px;
-    }
-
-    .brand h1 {
-        font-size: 17px;
-        letter-spacing: -0.4px;
-    }
-
-    .brand p {
-        font-size: 13px;
-    }
-
-    .launch-badge {
-        padding: 10px 12px;
-        font-size: 10px;
-        letter-spacing: 1px;
-    }
-
-    .note-card {
-        padding: 32px 19px 28px;
-        border-radius: 28px;
-    }
-
-    .section-label {
-        font-size: 11px;
-        letter-spacing: 3px;
-        margin-bottom: 18px;
-    }
-
-    .note-title {
-        font-size: 27px;
-        margin-bottom: 17px;
-    }
-
-    .note-text {
-        font-size: 18px;
-        line-height: 1.85;
-    }
-
-    .note-text p {
-        margin-bottom: 17px;
-    }
-
-    .signature {
-        font-size: 23px;
-    }
-
-    .tagline {
-        font-size: 10px;
-        letter-spacing: 2px;
-    }
-
-    .announcement {
-        margin-top: 22px;
-        padding: 25px 18px;
-    }
-
-    .announcement h2 {
-        font-size: 26px;
-    }
-
-    .announcement p {
-        font-size: 18px;
-    }
-
-    .countdown-section {
-        padding: 35px 10px 28px;
-    }
-
-    .countdown-heading {
-        font-size: 20px;
-    }
-
-    .book-heading {
-        font-size: 25px;
-    }
-
-    .book-description {
-        font-size: 16px;
-    }
-
-    .book-display {
-        max-width: 310px;
-    }
-
-    .offer-price {
-        font-size: 36px;
-    }
-
-    .order-section h2 {
-        font-size: 25px;
-    }
-
-    .order-section p {
-        font-size: 16px;
-    }
-
-    .order-buttons {
-        flex-direction: column;
-    }
-
-    .order-btn {
-        width: 100%;
-        max-width: 280px;
-    }
-
-    .floating-whatsapp {
-        width: 58px;
-        height: 58px;
-        right: 17px;
-        bottom: 18px;
-        font-size: 25px;
-    }
-}
-
-@media (max-width: 360px) {
-    .brand h1 {
-        font-size: 15px;
-    }
-
-    .launch-badge {
-        font-size: 9px;
-        padding: 9px 10px;
-    }
-
-    .note-title {
-        font-size: 24px;
-    }
-
-    .note-text {
-        font-size: 17px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>സിദ്റത്തുൽ മുൻത്തഹ | Fahis Vallikkunnu</title>
+
+    <meta name="description"
+        content="Discover Sidrathul Munthaha by Fahis Vallikkunnu. Pre-book for ₹169 instead of ₹180 with free shipping on WhatsApp orders.">
+    <meta name="theme-color" content="#f8f5ff">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #7042bd;
+            --primary-dark: #43216f;
+            --light-purple: #f0e8ff;
+            --text: #21172d;
+            --muted: #777080;
+            --green: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Malayalam', sans-serif;
+            background: #faf8ff;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        body.lock-scroll {
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #a779e7;
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            width: 100%;
+            padding: 22px 0;
+            position: relative;
+            top: auto;
+            left: auto;
+            z-index: 10;
+            background: #faf8ff;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1.5;
+        }
+
+        .brand span {
+            display: block;
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--muted);
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--light-purple);
+            padding: 10px 16px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        /* PERSONAL NOTE INTRO */
+
+        .personal-intro {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 85px 0;
+            background:
+                radial-gradient(circle at 10% 10%, #e9dcff 0, transparent 35%),
+                radial-gradient(circle at 90% 90%, #e9dcff 0, transparent 35%),
+                linear-gradient(135deg, #fbf9ff, #f2eaff);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .personal-intro::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: #d9c3ff;
+            filter: blur(100px);
+            opacity: .4;
+            top: -100px;
+            right: -100px;
+        }
+
+        .message-card {
+            max-width: 780px;
+            margin: auto;
+            padding: 55px 50px;
+            background: rgba(255, 255, 255, .9);
+            border: 1px solid #eadfff;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(75, 38, 120, .09);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            animation: messageReveal 1.2s ease both;
+        }
+
+        .message-card::before {
+            content: "“";
+            position: absolute;
+            top: -45px;
+            left: 20px;
+            font-family: Georgia, serif;
+            font-size: 180px;
+            color: #f2ebff;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .message-label {
+            color: #7042bd;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .message-card h1 {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            color: #43216f;
+            font-size: clamp(27px, 5vw, 38px);
+            margin: 28px 0;
+            position: relative;
+        }
+
+        .message-card p {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            font-size: 17px;
+            line-height: 2.3;
+            color: #62576f;
+            position: relative;
+            white-space: pre-line;
+        }
+
+        .message-signature {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            color: #7042bd;
+            font-weight: 700;
+            line-height: 2;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .message-bottom {
+            margin-top: 35px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #9a85c4;
+            letter-spacing: 2px;
+        }
+
+        @keyframes messageReveal {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* COUNTDOWN INTRO */
+
+        .intro-countdown {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background:
+                radial-gradient(circle at center, #7042bd 0%, transparent 55%),
+                linear-gradient(135deg, #1b0b2d, #43216f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: opacity .8s ease, visibility .8s ease;
+        }
+
+        .intro-countdown.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .countdown-box {
+            text-align: center;
+            padding: 25px;
+            animation: introFade 1s ease both;
+        }
+
+        .countdown-small {
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #d8c2ff;
+            font-weight: 800;
+        }
+
+        .countdown-number {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(110px, 22vw, 180px);
+            font-weight: 800;
+            line-height: 1.3;
+            color: white;
+            text-shadow: 0 0 45px rgba(255, 255, 255, .2);
+            animation: countPop .9s ease infinite;
+        }
+
+        .countdown-box p {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .countdown-box span:last-child {
+            font-size: 12px;
+            color: #d8c2ff;
+        }
+
+        @keyframes countPop {
+
+            0%,
+            100% {
+                transform: scale(.8);
+                opacity: .5;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes introFade {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            padding: 125px 0 75px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 75% 40%, #e9d9ff 0, transparent 34%),
+                linear-gradient(135deg, #fbf9ff 0%, #f2eaff 100%);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: #d9c3ff;
+            filter: blur(100px);
+            opacity: .45;
+            right: -100px;
+            bottom: -100px;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 70px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            background: #eee5ff;
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow i {
+            width: 7px;
+            height: 7px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        h2.book-title {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .book-title-ml {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            font-size: clamp(25px, 3vw, 36px);
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 18px;
+            color: #38234e;
+        }
+
+        .hero-description {
+            max-width: 480px;
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            font-size: 16px;
+            line-height: 2;
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        /* PRICE CARD */
+
+        .price-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 17px;
+            background: white;
+            border: 1px solid #eee5ff;
+            border-radius: 18px;
+            padding: 18px 22px;
+            box-shadow: 0 12px 35px rgba(75, 38, 120, .07);
+            margin-bottom: 23px;
+        }
+
+        .offer-price small,
+        .mrp-price small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: .5px;
+        }
+
+        .offer-price strong {
+            font-size: 34px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .mrp-price strong {
+            font-size: 20px;
+            color: #9a94a2;
+            text-decoration: line-through;
+        }
+
+        .price-divider {
+            width: 1px;
+            height: 42px;
+            background: #eee7f6;
+        }
+
+        .offer-tag {
+            font-size: 10px;
+            font-weight: 800;
+            background: #e7f9ed;
+            color: #168341;
+            padding: 8px 11px;
+            border-radius: 20px;
+        }
+
+        /* FREE SHIPPING */
+
+        .shipping {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #25804a;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .shipping svg {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        /* ORDER BUTTONS */
+
+        .order-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .whatsapp-btn,
+        .instagram-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 21px;
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            border-radius: 12px;
+            transition: transform .3s ease, background .3s ease, box-shadow .3s ease;
+        }
+
+        .whatsapp-btn {
+            background: #168c49;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, .23);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-4px);
+            background: #107b3e;
+            box-shadow: 0 15px 30px rgba(37, 211, 102, .32);
+        }
+
+        .instagram-btn {
+            background: linear-gradient(120deg, #833ab4, #c62164, #ce602e);
+        }
+
+        .instagram-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        .whatsapp-btn svg,
+        .instagram-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .instagram-btn svg {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        .order-note {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 13px;
+            line-height: 1.8;
+        }
+
+        /* PREMIUM 3D BOOK COVER */
+
+        .book-area {
+            --book-tilt: -18deg;
+            --book-roll: -5deg;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 560px;
+            padding: 30px 22px 44px;
+            perspective: 1200px;
+            isolation: isolate;
+        }
+
+        .book-glow {
+            position: absolute;
+            width: min(380px, 90%);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(180, 141, 238, .64), rgba(215, 189, 255, .22) 55%, transparent 75%);
+            filter: blur(26px);
+            opacity: .85;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .book-shadow {
+            width: 66%;
+            height: 35px;
+            position: absolute;
+            bottom: 8%;
+            left: 17%;
+            background: rgba(62, 32, 98, .26);
+            border-radius: 50%;
+            filter: blur(18px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .book-display {
+            position: relative;
+            z-index: 1;
+            width: min(320px, 72%);
+            transform-style: preserve-3d;
+            transform: rotateY(var(--book-tilt)) rotateZ(var(--book-roll));
+            transition: opacity 1s ease, transform 1s ease, visibility 1s ease;
+            border-radius: 3px;
+        }
+
+        .book-display:not(.cover-visible) {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(30px) rotateY(var(--book-tilt)) rotateZ(var(--book-roll)) scale(.94);
+        }
+
+        .book-display.cover-visible {
+            opacity: 1;
+            visibility: visible;
+            animation: premiumBookFloat 6s ease-in-out 1s infinite;
+        }
+
+        .book-face {
+            position: relative;
+            width: 100%;
+            background: #eee6f7;
+            border-radius: 3px 5px 5px 3px;
+            overflow: hidden;
+            box-shadow: 16px 24px 40px rgba(43, 18, 72, .24), 2px 3px 7px rgba(43, 18, 72, .16);
+            transform: translateZ(12px);
+        }
+
+        .book-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .book-face::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    rgba(0, 0, 0, .27) 0%,
+                    rgba(0, 0, 0, .08) 1.5%,
+                    rgba(255, 255, 255, .12) 3%,
+                    transparent 7%,
+                    transparent 97%,
+                    rgba(255, 255, 255, .16) 100%);
+            pointer-events: none;
+        }
+
+        .book-pages {
+            position: absolute;
+            top: 3px;
+            bottom: 3px;
+            right: 0;
+            width: 24px;
+            background:
+                linear-gradient(90deg, rgba(142, 126, 105, .12), rgba(255, 255, 255, .35), rgba(130, 111, 91, .15)),
+                repeating-linear-gradient(to bottom, #f8f4e9 0px, #f8f4e9 2px, #d7cec1 3px);
+            border: 1px solid #dbd0bf;
+            transform: translateX(50%) rotateY(90deg);
+            transform-origin: center;
+        }
+
+        .book-back {
+            position: absolute;
+            inset: 0;
+            background: #43216f;
+            border-radius: 3px;
+            transform: translateZ(-12px);
+        }
+
+        @keyframes premiumBookFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotateY(var(--book-tilt)) rotateZ(var(--book-roll));
+            }
+
+            50% {
+                transform: translateY(-13px) rotateY(-12deg) rotateZ(-3deg);
+            }
+        }
+
+        /* BOOK DETAILS */
+
+        .details {
+            padding: 30px 0;
+            background: white;
+            border-top: 1px solid #eee8f5;
+            border-bottom: 1px solid #eee8f5;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .detail-item {
+            padding: 12px;
+        }
+
+        .detail-item strong {
+            display: block;
+            font-size: 16px;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+
+        .detail-item span {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        /* PRE-BOOKING SECTION */
+
+        .prebooking {
+            padding: 85px 0;
+            background: #faf8ff;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading span {
+            display: block;
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            font-size: clamp(25px, 4vw, 36px);
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .prebooking-card {
+            max-width: 650px;
+            margin: auto;
+            padding: 40px;
+            background: white;
+            border: 1px solid #eee5ff;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(75, 38, 120, .07);
+            text-align: center;
+        }
+
+        .prebooking-card .offer-price-large {
+            color: var(--primary);
+            font-size: 65px;
+            font-weight: 800;
+            margin: 15px 0 5px;
+        }
+
+        .prebooking-card .mrp-note {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .prebooking-card .mrp-note del {
+            font-weight: 700;
+        }
+
+        .prebooking-card .free-shipping {
+            display: inline-block;
+            margin: 25px 0;
+            padding: 12px 17px;
+            border-radius: 30px;
+            color: #168341;
+            background: #e7f9ed;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .prebooking-card p {
+            font-size: 13px;
+            line-height: 1.9;
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        /* BOTTOM CTA */
+
+        .bottom-cta {
+            padding: 75px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #3d1d67, #7042bd);
+            color: white;
+        }
+
+        .bottom-cta h2 {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            font-size: clamp(24px, 4vw, 34px);
+            margin-bottom: 15px;
+        }
+
+        .bottom-cta p {
+            font-size: 14px;
+            color: #e6d9f7;
+            margin-bottom: 27px;
+            line-height: 1.9;
+        }
+
+        .bottom-cta .order-buttons {
+            justify-content: center;
+        }
+
+        .bottom-cta .whatsapp-btn {
+            background: white;
+            color: #168c49;
+            box-shadow: none;
+        }
+
+        .bottom-cta .instagram-btn {
+            background: white;
+            color: #c13584;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px 0;
+            text-align: center;
+            background: #241137;
+            color: #c9bad8;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        /* FLOATING WHATSAPP */
+
+        .whatsapp-float {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 50;
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #168c49;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+            transition: transform .3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float svg {
+            width: 30px;
+            height: 30px;
+            fill: currentColor;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .hero {
+                padding: 110px 0 55px;
+                min-height: auto;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .hero-content {
+                order: 2;
+            }
+
+            .book-area {
+                order: 1;
+                min-height: 380px;
+                padding: 24px 12px 35px;
+            }
+
+            .book-display {
+                width: min(240px, 66%);
+            }
+
+            .book-glow {
+                width: 270px;
+            }
+
+            .book-shadow {
+                bottom: 6%;
+                width: 50%;
+                left: 25%;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .price-card {
+                justify-content: center;
+            }
+
+            .shipping {
+                justify-content: center;
+            }
+
+            .order-buttons {
+                justify-content: center;
+            }
+
+            .order-buttons a {
+                flex: 1 1 200px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                width: 88%;
+            }
+
+            header {
+                padding: 17px 0;
+            }
+
+            .brand {
+                font-size: 13px;
+            }
+
+            .nav-label {
+                font-size: 9px;
+                padding: 9px 12px;
+            }
+
+            .personal-intro {
+                min-height: 100svh;
+                padding: 65px 0;
+            }
+
+            .message-card {
+                padding: 38px 22px;
+            }
+
+            .message-card h1 {
+                font-size: 26px;
+            }
+
+            .message-card p {
+                font-size: 15px;
+                line-height: 2.2;
+            }
+
+            .hero {
+                padding-top: 100px;
+            }
+
+            h2.book-title {
+                font-size: clamp(34px, 10vw, 43px);
+            }
+
+            .book-area {
+                min-height: 320px;
+            }
+
+            .book-display {
+                width: min(210px, 65%);
+            }
+
+            .book-glow {
+                width: min(250px, 85%);
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            .price-card {
+                gap: 13px;
+                padding: 15px;
+            }
+
+            .offer-price strong {
+                font-size: 28px;
+            }
+
+            .mrp-price strong {
+                font-size: 18px;
+            }
+
+            .offer-tag {
+                width: 100%;
+                text-align: center;
+            }
+
+            .order-buttons {
+                flex-direction: column;
+            }
+
+            .order-buttons a {
+                width: 100%;
+                flex: auto;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .detail-item {
+                padding: 12px 0;
+                border-bottom: 1px solid #f0ebf5;
+            }
+
+            .detail-item:last-child {
+                border: none;
+            }
+
+            .prebooking-card {
+                padding: 30px 20px;
+            }
+
+            .prebooking-card .offer-price-large {
+                font-size: 55px;
+            }
+
+            .personal-intro,
+            .prebooking,
+            .bottom-cta {
+                padding-top: 55px;
+                padding-bottom: 55px;
+            }
+
+            .whatsapp-float {
+                width: 54px;
+                height: 54px;
+                right: 15px;
+                bottom: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+
+    <noscript>
+        <style>
+            .intro-countdown {
+                display: none !important;
+            }
+
+            body.lock-scroll {
+                overflow: auto !important;
+            }
+
+            .book-display {
+                opacity: 1 !important;
+                visibility: visible !important;
+            }
+        </style>
+    </noscript>
 </head>
 
-<body>
+<body class="lock-scroll">
 
-<main class="page">
+    <!-- SOCIAL ICONS -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"
+        aria-hidden="true">
+        <symbol id="whatsappIcon" viewBox="0 0 32 32">
+            <path
+                d="M16 .5A15.4 15.4 0 0 0 2.8 23.8L.7 31.5l7.9-2.1A15.5 15.5 0 1 0 16 .5zm0 28.2c-2.3 0-4.5-.6-6.4-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5A12.7 12.7 0 1 1 16 28.7zm7-9.5c-.4-.2-2.2-1.1-2.6-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-2-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2-1.2-2.7-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1.1.5-.4.4-1.4 1.3-1.4 3.1s1.4 3.5 1.6 3.7c.2.3 2.8 4.3 6.8 6 .9.4 1.6.6 2.1.7.9.3 1.8.2 2.4.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.1-.4-.2-.8-.4z" />
+        </symbol>
+
+        <symbol id="instagramIcon" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="18" cy="6" r="1" fill="currentColor" />
+        </symbol>
+    </svg>
 
     <!-- HEADER -->
-    <header class="site-header">
-        <div class="brand">
-            <h1>FAHIS VALLIKKUNNU</h1>
-            <p>ഫാഹിസ് വള്ളിക്കുന്ന്</p>
+    <header>
+        <div class="container nav">
+
+            <a href="#" class="brand">
+                FAHIS VALLIKKUNNU
+                <span lang="ml">ഫാഹിസ് വള്ളിക്കുന്ന്</span>
+            </a>
+
+            <span class="nav-label">BOOK LAUNCH</span>
+
         </div>
-        <div class="launch-badge">BOOK LAUNCH</div>
     </header>
 
-    <!-- PERSONAL NOTE -->
-    <section class="note-card">
-        <div class="section-label">A PERSONAL NOTE</div>
+    <!-- PERSONAL NOTE FIRST -->
+    <section class="personal-intro" id="personalNote">
+        <div class="container">
 
-        <h2 class="note-title">എനിക്കേറ്റവും പ്രിയപ്പെട്ട മനുഷ്യാ,</h2>
+            <div class="message-card">
 
-        <div class="note-text">
-            <p>
-                എന്റെ ആദ്യ പുസ്തകം നിങ്ങൾ തന്നെ ആദ്യം വായിക്കണം.
-                മറ്റാരെക്കാളും നിങ്ങൾ എനിക്ക് പ്രിയപ്പെട്ടതുകൊണ്ടായിരിക്കാം
-                എനിക്കങ്ങനെ ഒരു വാശി തോന്നുന്നത്.
-            </p>
+                <span class="message-label">A PERSONAL NOTE</span>
 
-            <p>
-                വായനയ്ക്ക് ശേഷം പുസ്തകത്തെക്കുറിച്ച് നിങ്ങൾ എന്നോട്
-                സംസാരിക്കുമെന്ന് ഞാൻ പ്രതീക്ഷിക്കുന്നു.
-            </p>
+                <h1 lang="ml">ആര് ചെയ്യും!?</h1>
 
-            <p>
-                ലോകം കാണുംമുമ്പ് നിങ്ങൾ ആദ്യം കാണട്ടെ;
-                നിങ്ങളിലൂടെ ഈ ലോകം കാണട്ടെ! 💎
-            </p>
+                <p lang="ml">ഒരുപാട് ആലോചനക്കൊടുവിൽ എൻ്റെ ആദ്യ പുസ്തകത്തിൻ്റെ കവർ ആര് പ്രകാശനം ചെയ്യണം എന്ന
+                    ചോദ്യത്തിൻ്റെ ഉത്തരത്തിലേക്ക് ഞാനെത്തി...
+
+                    ആരാണെന്നല്ലേ!?
+
+                    മറ്റാരുമല്ല, എനിക്കേറ്റവും പ്രിയപ്പെട്ട, എന്നെ ഇപ്പോഴും വായിച്ചുകൊണ്ടിരിക്കുന്ന നിങ്ങൾ 🫵🏻
+                    തന്നെയാണത്🥹💙
+
+                    ലോകം കാണുംമുമ്പ് നിങ്ങൾ ആദ്യം കാണട്ടെ; നിങ്ങളിലൂടെ ഈ ലോകം കാണട്ടെ!💎</p>
+
+                <div class="message-signature" lang="ml">
+                    സ്നേഹത്തോടെ,<br>
+                    ഫാഹിസ് വള്ളിക്കുന്ന്
+                </div>
+
+                <div class="message-bottom">
+                    A BOOK · A DREAM · A SPECIAL MOMENT
+                </div>
+
+            </div>
+
         </div>
-
-        <div class="signature">
-            സ്നേഹത്തോടെ,<br>
-            ഫാഹിസ് വള്ളിക്കുന്ന്
-        </div>
-
-        <div class="tagline">
-            A BOOK · A DREAM · A SPECIAL MOMENT
-        </div>
-    </section>
-
-    <!-- ANNOUNCEMENT -->
-    <section class="announcement">
-        <h2>ആര് ചെയ്യും!?</h2>
-
-        <p>
-            ഒരുപാട് ആലോചനക്കൊടുവിൽ എന്റെ ആദ്യ പുസ്തകത്തിന്റെ
-            കവർ ആര് പ്രകാശനം ചെയ്യണം എന്ന ചോദ്യത്തിന്റെ
-            ഉത്തരത്തിലേക്ക് ഞാനെത്തി...
-        </p>
-
-        <p>ആരാണെന്നല്ലേ!?</p>
-
-        <p>
-            മറ്റാരുമല്ല, എനിക്കേറ്റവും പ്രിയപ്പെട്ട,
-            എന്നെ ഇപ്പോഴും വായിച്ചുകൊണ്ടിരിക്കുന്ന നിങ്ങൾ 🫵🏻
-            തന്നെയാണത് 🥹💙
-        </p>
-
-        <p>
-            ലോകം കാണുംമുമ്പ് നിങ്ങൾ ആദ്യം കാണട്ടെ;
-            നിങ്ങളിലൂടെ ഈ ലോകം കാണട്ടെ! 💎
-        </p>
     </section>
 
     <!-- COUNTDOWN -->
-    <section class="countdown-section" id="countdownSection">
-        <h2 class="countdown-heading">പുസ്തകത്തിന്റെ കവർ കാണാൻ തയ്യാറാണോ?</h2>
-        <div class="countdown-number" id="countdownNumber">3</div>
-        <p class="countdown-caption" id="countdownCaption">
-            ഒരു ചെറിയ കാത്തിരിപ്പ് മാത്രം...
-        </p>
-    </section>
+    <div class="intro-countdown" id="introCountdown">
+        <div class="countdown-box">
 
-    <!-- BOOK COVER -->
-    <section class="book-section">
-        <h2 class="book-heading">ഇതാ എന്റെ ആദ്യ പുസ്തകം!</h2>
-        <p class="book-description">
-            എന്റെ സ്വപ്നത്തിന്റെ ആദ്യ അക്ഷരങ്ങൾ... 💜
-        </p>
+            <span class="countdown-small">A SPECIAL MOMENT</span>
 
-        <div class="book-display" id="bookDisplay">
-            <img
-                class="book-cover"
-                src="assets/books/sidrathul-munthaha-cover.jpg"
-                alt="സിദ്റത്തുൽ മുൻതഹ പുസ്തകത്തിന്റെ കവർ"
-                onerror="this.style.display='none';document.getElementById('coverPlaceholder').style.display='flex';"
-            >
-            <div class="cover-placeholder" id="coverPlaceholder">
-                സിദ്റത്തുൽ മുൻതഹ
+            <div class="countdown-number" id="introNumber">3</div>
+
+            <p lang="ml">നിങ്ങൾക്കായി ഒരു പ്രത്യേക നിമിഷം...</p>
+
+            <span>Get ready to discover the cover.</span>
+
+        </div>
+    </div>
+
+    <main>
+
+        <!-- BOOK COVER HERO -->
+        <section class="hero" id="book">
+
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        <i></i>
+                        NOW LAUNCHING
+                    </div>
+
+                    <h2 class="book-title">
+                        SIDRATHUL<br>MUNTHAHA
+                    </h2>
+
+                    <div class="book-title-ml" lang="ml">
+                        സിദ്റത്തുൽ മുൻത്തഹ
+                    </div>
+
+                    <p class="hero-description" lang="ml">
+                        എന്റെ പുസ്തകത്തിന്റെ കവർ ആദ്യം നിങ്ങൾ കാണുക,
+                        നിങ്ങളിലൂടെ ലോകം കാണട്ടെ.
+                    </p>
+
+                    <!-- PRICE -->
+                    <div class="price-card">
+
+                        <div class="offer-price">
+                            <small>PRE-BOOKING PRICE</small>
+                            <strong>₹169</strong>
+                        </div>
+
+                        <div class="price-divider"></div>
+
+                        <div class="mrp-price">
+                            <small>MRP</small>
+                            <strong>₹180</strong>
+                        </div>
+
+                        <span class="offer-tag">
+                            SPECIAL PRE-BOOKING OFFER
+                        </span>
+
+                    </div>
+
+                    <!-- FREE SHIPPING -->
+                    <div class="shipping">
+
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z" />
+                            <circle cx="7.5" cy="18.5" r="1.5" />
+                            <circle cx="17.5" cy="18.5" r="1.5" />
+                        </svg>
+
+                        FREE SHIPPING ON ALL PRE-BOOKING ORDERS
+
+                    </div>
+
+                    <!-- ORDER BUTTONS -->
+                    <div class="order-buttons">
+
+                        <a class="whatsapp-btn"
+                            href="https://wa.me/918943942018?text=Hello%2C%20I%20would%20like%20to%20pre-book%20Sidrathul%20Munthaha%20for%20%E2%82%B9169%20with%20free%20shipping."
+                            target="_blank" rel="noopener noreferrer">
+
+                            <svg viewBox="0 0 32 32" aria-hidden="true">
+                                <use href="#whatsappIcon" />
+                            </svg>
+
+                            ORDER ON WHATSAPP
+                        </a>
+
+                        <a class="instagram-btn"
+                            href="https://www.instagram.com/sidrathulmunthaha.book?hvrq=MWIxdGxubTA0MXZpcQ=="
+                            target="_blank" rel="noopener noreferrer">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <use href="#instagramIcon" />
+                            </svg>
+
+                            ORDER ON INSTAGRAM
+                        </a>
+
+                    </div>
+
+                    <p class="order-note">
+                        Order directly through WhatsApp or Instagram.<br>
+                        Free shipping on all pre-booking orders.
+                    </p>
+
+                </div>
+
+                <!-- 3D BOOK COVER -->
+                <div class="book-area">
+
+                    <div class="book-glow"></div>
+
+                    <div class="book-shadow"></div>
+
+                    <div class="book-display" id="bookImage">
+
+                        <div class="book-back" aria-hidden="true"></div>
+
+                        <div class="book-pages" aria-hidden="true"></div>
+
+                        <div class="book-face">
+
+                            <img src="book.jpg" alt="Sidrathul Munthaha book cover by Fahis Vallikkunnu"
+                                class="book-image" fetchpriority="high">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
-        </div>
-    </section>
 
-    <!-- PRICE -->
-    <section class="price-card">
-        <p class="price-label">BOOK PRICE</p>
-        <div class="old-price">₹180</div>
-        <div class="offer-price">₹169</div>
-        <p class="offer-text">Special Pre-Booking Price</p>
+        </section>
 
-        <div class="shipping">
-            Free Shipping on WhatsApp Pre-Booking
-        </div>
-    </section>
+        <!-- BOOK DETAILS -->
+        <section class="details">
 
-    <!-- ORDER -->
-    <section class="order-section">
-        <h2>നിങ്ങളുടെ കോപ്പി ബുക്ക് ചെയ്യാം 💙</h2>
+            <div class="container details-grid">
 
-        <p>
-            പ്രീ-ബുക്കിംഗിനും കൂടുതൽ വിവരങ്ങൾക്കും
-            താഴെ നൽകിയിരിക്കുന്ന ലിങ്കുകളിൽ ബന്ധപ്പെടാം.
-        </p>
+                <div class="detail-item">
+                    <strong>₹169</strong>
+                    <span>Pre-booking price</span>
+                </div>
 
-        <div class="order-buttons">
-            <a
-                class="order-btn whatsapp-btn"
-                href="https://wa.me/918943942018?text=സിദ്റത്തുൽ%20മുൻതഹ%20പുസ്തകം%20പ്രീ-ബുക്ക്%20ചെയ്യാൻ%20ആഗ്രഹിക്കുന്നു."
-                target="_blank"
-                rel="noopener"
-            >
-                WhatsApp Pre-Book
-            </a>
+                <div class="detail-item">
+                    <strong>FREE</strong>
+                    <span>Shipping on WhatsApp pre-booking orders</span>
+                </div>
 
-            <a
-                class="order-btn instagram-btn"
-                href="https://www.instagram.com/fahis_vallikkunnu/"
-                target="_blank"
-                rel="noopener"
-            >
-                Instagram Enquiry
-            </a>
-        </div>
-    </section>
+                <div class="detail-item">
+                    <strong>₹180</strong>
+                    <span>Maximum Retail Price</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="bottom-cta">
+
+            <div class="container">
+
+                <h2 lang="ml">“Be a Part of the Reading Journey.” 💙</h2>
+
+                <p>
+                    Pre-booking offer: ₹169 only<br>
+                    MRP: ₹180 · Free shipping on WhatsApp pre-booking orders
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
 
     <!-- FOOTER -->
-    <footer class="footer">
-        <p>© 2026 <strong>Fahis Vallikkunnu</strong></p>
-        <p>Made with 💙 for a special dream.</p>
+    <footer>
+
+        <div class="container">
+
+            <strong>Fahis Vallikkunnu</strong><br>
+
+            <span lang="ml">ഫാഹിസ് വള്ളിക്കുന്ന്</span><br><br>
+
+            © <span id="year">2026</span> All Rights Reserved.
+
+        </div>
+
     </footer>
 
-</main>
+    <!-- FLOATING WHATSAPP -->
+    <a class="whatsapp-float"
+        href="https://wa.me/918943942018?text=Hello%2C%20I%20would%20like%20to%20know%20more%20about%20Sidrathul%20Munthaha."
+        target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
 
-<!-- FLOATING WHATSAPP -->
-<a
-    class="floating-whatsapp"
-    href="https://wa.me/918943942018"
-    target="_blank"
-    rel="noopener"
-    aria-label="Contact on WhatsApp"
->
-    ☎
-</a>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <use href="#whatsappIcon" />
+        </svg>
 
-<script>
-const countdownNumber = document.getElementById("countdownNumber");
-const countdownCaption = document.getElementById("countdownCaption");
-const bookDisplay = document.getElementById("bookDisplay");
-const countdownSection = document.getElementById("countdownSection");
+    </a>
 
-let count = 3;
+    <!-- JAVASCRIPT -->
+    <script>
 
-function revealBook() {
-    bookDisplay.classList.add("cover-visible");
-    countdownNumber.textContent = "💎";
-    countdownCaption.textContent = "ഇതാ നിങ്ങളുടെ മുന്നിൽ എന്റെ ആദ്യ പുസ്തകം!";
-}
+        // CURRENT YEAR
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
 
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    revealBook();
-    countdownSection.style.display = "none";
-} else {
-    const timer = setInterval(() => {
-        count--;
+        // COUNTDOWN ELEMENTS
+        const introCountdown =
+            document.getElementById("introCountdown");
 
-        if (count > 0) {
-            countdownNumber.textContent = count;
-        } else {
-            clearInterval(timer);
-            revealBook();
+        const introNumber =
+            document.getElementById("introNumber");
+
+        const bookImage =
+            document.getElementById("bookImage");
+
+        // REVEAL BOOK AFTER COUNTDOWN
+        function revealBook() {
+
+            introCountdown.classList.add("hide");
+
+            bookImage.classList.add("cover-visible");
+
+            document.body.classList.remove("lock-scroll");
+
         }
-    }, 1000);
-}
-</script>
+
+        // REDUCED MOTION SUPPORT
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+            revealBook();
+
+        } else {
+
+            let count = 3;
+
+            const countdownTimer = setInterval(() => {
+
+                count--;
+
+                if (count > 0) {
+
+                    introNumber.textContent = count;
+
+                } else {
+
+                    clearInterval(countdownTimer);
+
+                    introNumber.textContent = "✦";
+
+                    setTimeout(revealBook, 500);
+
+                }
+
+            }, 1000);
+
+        }
+
+    </script>
 
 </body>
+
 </html>
